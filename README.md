@@ -16,5 +16,5 @@ To resume: docker rm psfull, then run again.
 - logs/ : one log per step
 ## Status
 - Export and StaMPS tested using previously processed pairs: 838 points.
-- Full run: not yet confirmed. AWS run: not done.
+- Full run on a laptop (2 CPUs, 8 GB): passed, 838 points, about 112 minutes, peak memory 4.0 GB. AWS run: not done.
 - Velocities are noisy and not validated as ground movement.
