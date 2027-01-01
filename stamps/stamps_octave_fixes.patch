@@ -1,0 +1,364 @@
+diff --git a/matlab/interp_dem.m b/matlab/interp_dem.m
+index 00d1ff0..b94975f 100755
+--- a/matlab/interp_dem.m
++++ b/matlab/interp_dem.m
+@@ -29,7 +29,7 @@ if nargin < 5
+ end
+ 
+ % Get matlab version as function arguments change with the matlab version
+-matlab_version = version('-release');           % [DB] getting the matlab version
++matlab_version = '2020a';           % [DB] getting the matlab version
+ matlab_version = str2num(matlab_version(1:4));  % [DB] the year
+ 
+ fid=fopen(infile); 
+diff --git a/matlab/mt_ml_select.m b/matlab/mt_ml_select.m
+index d1dea8b..3eef7ec 100644
+--- a/matlab/mt_ml_select.m
++++ b/matlab/mt_ml_select.m
+@@ -68,7 +68,7 @@ looksname=['./looks.txt'];          % number of looks in range
+ arname=['./ar.txt'];                % aspect ratio (pixel size in range/azimuth)
+ 
+ % Get matlab version as function arguments change with the matlab version
+-matlab_version = version('-release');           % [DB] getting the matlab version
++matlab_version = '2020a';           % [DB] getting the matlab version
+ matlab_version = str2num(matlab_version(1:4));  % [DB] the year
+ 
+ 
+diff --git a/matlab/mt_ml_select_gamma.m b/matlab/mt_ml_select_gamma.m
+index 5ebd538..170de72 100644
+--- a/matlab/mt_ml_select_gamma.m
++++ b/matlab/mt_ml_select_gamma.m
+@@ -62,7 +62,7 @@ end
+ logit;
+ 
+ % Get matlab version as function arguments change with the matlab version
+-matlab_version = version('-release');           % [DB] getting the matlab version
++matlab_version = '2020a';           % [DB] getting the matlab version
+ matlab_version = str2num(matlab_version(1:4));  % [DB] the year
+ 
+ 
+diff --git a/matlab/ps_calc_scla.m b/matlab/ps_calc_scla.m
+index bf0c1b2..166a54d 100755
+--- a/matlab/ps_calc_scla.m
++++ b/matlab/ps_calc_scla.m
+@@ -79,7 +79,7 @@ end
+ 
+ 
+ if use_small_baselines==0
+-    evalcmd=['!rm -f ',meanvname,'.mat'];
++    evalcmd=['delete(''',meanvname,'.mat'');'];
+     eval(evalcmd)
+ end
+ 
+diff --git a/matlab/ps_load_initial.m b/matlab/ps_load_initial.m
+index ebe0747..7482d17 100644
+--- a/matlab/ps_load_initial.m
++++ b/matlab/ps_load_initial.m
+@@ -45,7 +45,7 @@ slc_osfname=['slc_osfactor.1.in'];    % oversampling factor  value 1 for no over
+ psver=1;
+ 
+ % Get matlab version as function arguments change with the matlab version
+-matlab_version = version('-release');           % [DB] getting the matlab version
++matlab_version = '2020a';           % [DB] getting the matlab version
+ matlab_version = str2num(matlab_version(1:4));  % [DB] the year
+ 
+ if ~exist(dayname,'file')
+diff --git a/matlab/ps_load_initial_isce.m b/matlab/ps_load_initial_isce.m
+index 90597b6..f73203c 100644
+--- a/matlab/ps_load_initial_isce.m
++++ b/matlab/ps_load_initial_isce.m
+@@ -47,7 +47,7 @@ incsavename=['inc',num2str(psver)];
+ lasavename=['la',num2str(psver)];
+ 
+ % Get matlab version as function arguments change with the matlab version
+-matlab_version = version('-release');           % [DB] getting the matlab version
++matlab_version = '2020a';           % [DB] getting the matlab version
+ matlab_version = str2num(matlab_version(1:4));  % [DB] the year
+ 
+ if ~exist(dayname,'file')
+diff --git a/matlab/ps_parms_default.m b/matlab/ps_parms_default.m
+index d0032a1..4ae99eb 100644
+--- a/matlab/ps_parms_default.m
++++ b/matlab/ps_parms_default.m
+@@ -426,7 +426,7 @@ end
+ parmfields=fieldnames(parms);
+ if size(parmfields,1)~=num_fields
+     try
+-        save(parmfile,'-struct','parms')
++        save([strrep(parmfile,'.mat','') '.mat'],'-struct','parms')
+         for i=1:size(parmfields,1)
+             if isempty(strmatch(parmfields{i},parmfields_before))
+                parmname=parmfields{i};
+diff --git a/matlab/ps_parms_initial.m b/matlab/ps_parms_initial.m
+index a8d0d70..9e6f320 100755
+--- a/matlab/ps_parms_initial.m
++++ b/matlab/ps_parms_initial.m
+@@ -25,7 +25,7 @@ else
+     parms.insar_processor='doris';
+ end
+ 
+-save(parmfile,'-struct','parms')
++save([strrep(parmfile,'.mat','') '.mat'],'-struct','parms')
+ 
+ 
+ ps_parms_default
+diff --git a/matlab/ps_smooth_scla.m b/matlab/ps_smooth_scla.m
+index 7f4f262..206d018 100755
+--- a/matlab/ps_smooth_scla.m
++++ b/matlab/ps_smooth_scla.m
+@@ -48,7 +48,7 @@ arch=computer('arch');
+ if strcmpi(arch(1:3),'win')
+     use_triangle='n';
+ else
+-    tripath=system('which triangle >& /dev/null');
++    tripath=system('which triangle > /dev/null 2>&1');
+     if tripath==0
+         use_triangle='y';
+     else
+diff --git a/matlab/ps_weed.m b/matlab/ps_weed.m
+index eedf545..c771d8a 100755
+--- a/matlab/ps_weed.m
++++ b/matlab/ps_weed.m
+@@ -294,7 +294,7 @@ if n_ps~=0
+         if strcmpi(arch(1:3),'win')
+             use_triangle='n';
+         else
+-            tripath=system('which triangle >& /dev/null');
++            tripath=system('which triangle > /dev/null 2>&1');
+             if tripath==0
+                 use_triangle='y';
+             else
+diff --git a/matlab/sb_load_initial.m b/matlab/sb_load_initial.m
+index 129943a..e4d6093 100755
+--- a/matlab/sb_load_initial.m
++++ b/matlab/sb_load_initial.m
+@@ -35,7 +35,7 @@ lenname=['len.txt'];                % length of interferograms
+ psver=1;
+ 
+ % Get matlab version as function arguments change with the matlab version
+-matlab_version = version('-release');           % [DB] getting the matlab version
++matlab_version = '2020a';           % [DB] getting the matlab version
+ matlab_version = str2num(matlab_version(1:4));  % [DB] the year
+ 
+ if ~exist(dayname,'file')
+diff --git a/matlab/sb_load_initial_isce.m b/matlab/sb_load_initial_isce.m
+index f221c99..b2d6346 100644
+--- a/matlab/sb_load_initial_isce.m
++++ b/matlab/sb_load_initial_isce.m
+@@ -42,7 +42,7 @@ incsavename=['inc',num2str(psver)];
+ lasavename=['la',num2str(psver)];
+ 
+ % Get matlab version as function arguments change with the matlab version
+-matlab_version = version('-release');           % [DB] getting the matlab version
++matlab_version = '2020a';           % [DB] getting the matlab version
+ matlab_version = str2num(matlab_version(1:4));  % [DB] the year
+ 
+ if ~exist(dayname,'file')
+diff --git a/matlab/sb_parms_initial.m b/matlab/sb_parms_initial.m
+index 8526980..308ab84 100755
+--- a/matlab/sb_parms_initial.m
++++ b/matlab/sb_parms_initial.m
+@@ -28,6 +28,6 @@ else
+     parms.insar_processor='doris';
+ end
+ 
+-save(parmfile,'-struct','parms')
++save([strrep(parmfile,'.mat','') '.mat'],'-struct','parms')
+ 
+ ps_parms_default
+diff --git a/matlab/setparm.m b/matlab/setparm.m
+index b52e884..6031cef 100755
+--- a/matlab/setparm.m
++++ b/matlab/setparm.m
+@@ -49,7 +49,7 @@ if nargin>2 & newflag==1
+         logit([parmname,' = ',value],0,parent_flag);
+     end
+     parms=setfield(parms,parmname,value);
+-    save(parmfile,'-struct','parms')
++    save([strrep(parmfile,'.mat','') '.mat'],'-struct','parms')
+       
+ else
+     if nargin>1
+@@ -73,10 +73,10 @@ else
+                 error('Default reset option not possible for small_baselines_flag')
+             end
+             parms=rmfield(parms,parmname);
+-            save(parmfile,'-struct','parms')
++            save([strrep(parmfile,'.mat','') '.mat'],'-struct','parms')
+             if isfield(localparms,parmname)
+                 localparms=rmfield(localparms,parmname);
+-                save(localparmfile,'-struct','localparms')
++                save([strrep(localparmfile,'.mat','') '.mat'],'-struct','localparms')
+             end
+             % AH 03/2008
+             %if strcmpi(parms.small_baseline_flag,'y') 
+@@ -157,16 +157,16 @@ else
+         if nargin>2 
+             if newflag==2
+                 localparms=setfield(localparms,parmname,value);
+-                save(localparmfile,'-struct','localparms')
++                save([strrep(localparmfile,'.mat','') '.mat'],'-struct','localparms')
+                 logit('Added to LOCAL parameter file');
+             elseif newflag==-1
+                 parms=rmfield(parms,parmname);
+-                save(parmfile,'-struct','parms')
++                save([strrep(parmfile,'.mat','') '.mat'],'-struct','parms')
+                 logit([parmname,' removed from parameter file'],0,parent_flag);
+             elseif newflag==-2
+                 localparms=rmfield(localparms,parmname);
+                 if size(fieldnames(localparms),1)>1
+-                    save(localparmfile,'-struct','localparms')
++                    save([strrep(localparmfile,'.mat','') '.mat'],'-struct','localparms')
+                 else
+                     delete(localparmfile)
+                 end
+@@ -178,10 +178,10 @@ else
+         else
+             if ~isfield(localparms,parmname)
+                 parms=setfield(parms,parmname,value);
+-                save(parmfile,'-struct','parms')
++                save([strrep(parmfile,'.mat','') '.mat'],'-struct','parms')
+             else
+                 localparms=setfield(localparms,parmname,value);
+-                save(localparmfile,'-struct','localparms')
++                save([strrep(localparmfile,'.mat','') '.mat'],'-struct','localparms')
+                 disp('Warning: Only LOCAL parameter file updated')
+             end
+         end
+diff --git a/matlab/uw_interp.m b/matlab/uw_interp.m
+index 2254210..b946d32 100755
+--- a/matlab/uw_interp.m
++++ b/matlab/uw_interp.m
+@@ -18,7 +18,7 @@ arch=computer('arch');
+ if strcmpi(arch(1:3),'win')
+     use_triangle='n';
+ else
+-    tripath=system('which triangle >& /dev/null');
++    tripath=system('which triangle > /dev/null 2>&1');
+     if tripath==0
+         use_triangle='y';
+     else
+@@ -73,7 +73,7 @@ z=[1:uw.n_ps];
+ [nrow,ncol]=size(uw.nzix);
+ 
+ [X,Y]=meshgrid(1:ncol,1:nrow);
+-matlab_version=version('-release');
++matlab_version='2020a';
+ if str2num(matlab_version(1:4))<2012
+     Z=dsearch(x,y,ele(:,2:4),X,Y); % dsearch removed in MatlabR2012a
+ else
+diff --git a/matlab/uw_stat_costs.m b/matlab/uw_stat_costs.m
+index a5ff5a2..57e21fa 100755
+--- a/matlab/uw_stat_costs.m
++++ b/matlab/uw_stat_costs.m
+@@ -151,7 +151,7 @@ for i1=subset_ifg_index
+     fclose(fid);
+     ifgw=reshape(uw.ph(Z,i1),nrow,ncol);
+     writecpx('snaphu.in',ifgw)
+-    cmdstr=['snaphu -d -f snaphu.conf ',num2str(ncol),' >& snaphu.log'];
++    cmdstr=['snaphu -d -f snaphu.conf ',num2str(ncol),' > snaphu.log 2>&1'];
+     
+     
+     [a,b] =system(cmdstr);
+diff --git a/src/calamp.c b/src/calamp.c
+index dcf9c65..2184453 100755
+--- a/src/calamp.c
++++ b/src/calamp.c
+@@ -37,7 +37,7 @@ using namespace std;
+ // =======================================================================
+ // Start of program 
+ // =======================================================================
+-int cshortswap( complex<short>* f )
++void cshortswap( complex<short>* f )
+ {
+   char* b = reinterpret_cast<char*>(f);
+   complex<short> f2;
+@@ -49,7 +49,7 @@ int cshortswap( complex<short>* f )
+   f[0]=f2;
+ }
+ 
+-int cfloatswap( complex<float>* f )
++void cfloatswap( complex<float>* f )
+ {
+   char* b = reinterpret_cast<char*>(f);
+   complex<float> f2;
+diff --git a/src/selpsc_patch.c b/src/selpsc_patch.c
+index b1caf7a..8927dd2 100755
+--- a/src/selpsc_patch.c
++++ b/src/selpsc_patch.c
+@@ -47,7 +47,7 @@ using namespace std;
+ // =======================================================================
+ // Start of program 
+ // =======================================================================
+-int cshortswap( complex<short>* f )
++void cshortswap( complex<short>* f )
+ {
+   char* b = reinterpret_cast<char*>(f);
+   complex<short> f2;
+@@ -59,7 +59,7 @@ int cshortswap( complex<short>* f )
+   f[0]=f2;
+ }
+ 
+-int shortswap( short* f )
++void shortswap( short* f )
+ {
+   char* b = reinterpret_cast<char*>(f);
+   short f2;
+@@ -69,7 +69,7 @@ int shortswap( short* f )
+   f[0]=f2;
+ }
+ 
+-int cfloatswap( complex<float>* f )
++void cfloatswap( complex<float>* f )
+ {
+   char* b = reinterpret_cast<char*>(f);
+   complex<float> f2;
+@@ -85,7 +85,7 @@ int cfloatswap( complex<float>* f )
+   f[0]=f2;
+ }
+ 
+-int floatswap( float* f )
++void floatswap( float* f )
+ {
+   char* b = reinterpret_cast<char*>(f);
+   float f2;
+@@ -97,7 +97,7 @@ int floatswap( float* f )
+   f[0]=f2;
+ }
+ 
+-int longswap( int32_t* f )
++void longswap( int32_t* f )
+ {
+   char* b = reinterpret_cast<char*>(f);
+   int32_t f2;
+diff --git a/src/selsbc_patch.c b/src/selsbc_patch.c
+index bc73674..cdce25b 100755
+--- a/src/selsbc_patch.c
++++ b/src/selsbc_patch.c
+@@ -48,7 +48,7 @@ using namespace std;
+ // =======================================================================
+ // Start of program 
+ // =======================================================================
+-int cshortswap( complex<short>* f )
++void cshortswap( complex<short>* f )
+ {
+   char* b = reinterpret_cast<char*>(f);
+   complex<short> f2;
+@@ -60,7 +60,7 @@ int cshortswap( complex<short>* f )
+   f[0]=f2;
+ }
+ 
+-int cfloatswap( complex<float>* f )
++void cfloatswap( complex<float>* f )
+ {
+   char* b = reinterpret_cast<char*>(f);
+   complex<float> f2;
+@@ -75,7 +75,7 @@ int cfloatswap( complex<float>* f )
+   b2[7] = b[4];
+   f[0]=f2;
+ }
+-int longswap( int32_t* f )
++void longswap( int32_t* f )
+ {
+   char* b = reinterpret_cast<char*>(f);
+   int32_t f2;

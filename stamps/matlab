@@ -1,0 +1,3 @@
+#!/bin/sh
+# stand-in: StaMPS calls "matlab"; run Octave instead
+exec octave -qf --no-gui --path "$STAMPS/matlab" --path "$SHIMS"
